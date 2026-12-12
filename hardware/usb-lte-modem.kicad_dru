@@ -1,0 +1,10 @@
+(version 1)
+# USB-C receptacle pads are 0.10 mm apart in the maker's land pattern (HRO TYPE-C-31-M-12 drawing).
+(rule "USB-C pad pitch"
+  (condition "A.memberOfFootprint('J1') && B.memberOfFootprint('J1')")
+  (constraint clearance (min 0.09mm)))
+# USB pairs are sized as edge-coupled microstrip over L2 (0.29/0.20 for 90 ohm): keep copper pours 0.5 mm away so they
+# do not turn into coplanar lines and pull Zdiff down
+(rule "USB pour gap"
+  (condition "A.NetClass == 'USB90' && B.Type == 'Zone' && B.Net != A.Net")
+  (constraint clearance (min 0.5mm)))

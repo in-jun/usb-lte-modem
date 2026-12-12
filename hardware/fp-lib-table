@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "usb-lte-modem")(type "KiCad")(uri "${KIPRJMOD}/lib/usb-lte-modem.pretty")(options "")(descr "Footprints not in the KiCad library"))
+)
